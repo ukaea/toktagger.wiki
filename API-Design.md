@@ -1,56 +1,65 @@
-`/tokamaks`
+# API Endpoints
 
-GET: Get list of available tokamaks
+## `/tokamaks`
+- **GET**: Get list of available tokamaks
 
-`/tokamaks/{tokamak_name}/tasks`
+## `/tokamaks/{tokamak_name}/tasks`
+- **GET**: Get list of implemented tasks for this tokamak
 
-GET: Get list of implemented tasks for this tokamak
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/data?{shot_id}`
+**GET**: Get data required for visualising this task for this shot
 
-`/tokamaks/{tokamak_name}/tasks/{task_type}/data?{shot_id}`
+## `/tokamaks/{tokamak_name}/annotations`
+- **GET**: Tell me information about annotations available for all shot, ie what tasks are labelled, what annotatoins are available etc
+- **DELETE**: Delete ALL human annotations for ALL shots
 
-GET: Get data required for visualising this task for this shot
+## `/tokamaks/{tokamak_name}/annotations?{shot_id}`
+- **GET**: Tell me the annotations already stored for this shot for all tasks (either from human, model, or fallback strategy, in that order)
+- **PUT**: Add human annotations for this shot
+- **DELETE**: Delete human annotations for this shot
 
-`/tokamaks/{tokamak_name}/tasks/{task_type}/annotations`
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/annotations`
+- **GET**: Tell me information about annotations available for all shots, ie {shot_id : which type(s) of annotation we have available - human, model, fallback)
+- **DELETE**: Delete human annotations for this task for ALL shots
 
-GET: Tell me information about annotations available for each shot, ie {shot_id : which type(s) of annotation we have available - human, model, fallback)
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/annotations?{shot_id}`
 
-DELETE: Delete human annotations for ALL shots
+- **GET**: Tell me the annotations already stored for this shot (either from human, model, or fallback strategy, in that order)
+- **PUT**: Add human annotations for this shot
+- **DELETE**: Delete human annotations for this shot
 
-`/tokamaks/{tokamak_name}/tasks/{task_type}/annotations?{shot_id}`
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/next`
+- **GET**: Get the next shot which needs annotations, ie the one which is most uncertain from the model or fallback predictions
 
-GET: Tell me the annotations already stored for this shot (either from human, model, or fallback strategy, in that order)
-PUT: Add human annotations for this shot
-DELETE: Delete human annotations for this shot
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/model/`
+- **GET**: Get a list of all models available for this task
 
-`/tokamaks/{tokamak_name}/tasks/{task_type}/annotations/next`
-GET: Get the next shot which needs annotations, ie the one which is most uncertain from the model or fallback predictions
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/model/{model_id}`
+- **GET**: Get statistics about this model (latest version, accuracy, link so mlflow/simvue storage, etc)
+- **DELETE**: Delete this model
 
-`/tokamaks/{tokamak_name}/tasks/{task_type}/model/`
-GET: Get some information about the model - version, link to mlflow/simvue storage (accuracy? loss?)
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/model/{model_id}/train`
+- **GET**: Current status of training
+- **PUT**: Retrain model with new data
+- **DELETE**: Cancel training
 
-`/tokamaks/{tokamak_name}/tasks/{task_type}/model/train`
-
-GET: Current status of training
-PUT: Retrain model with new data
-DELETE: Cancel training
-
-`/tokamaks/{tokamak_name}/tasks/{task_type}/model/predictions?{filters}`
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/model/predictions?{filters}`
   (filters here might be a single shot ID, a range of shots, or a number of shots to sample at random...)
 
-POST: Create predictions using specified model on shots specified by filters
-GET: Retrieve predictions from specified model on shot(s) specified by filters
-DELETE: Delete predictions using specified model on shots specified by filters
+- **POST**: Create predictions using specified model on shots specified by filters
+- **GET**: Retrieve predictions from specified model on shot(s) specified by filters
+- **DELETE**: Delete predictions using specified model on shots specified by filters
 
-`/tokamaks/{tokamak_name}/tasks/{task_type}/model/evaluate`
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/model/evaluate`
 
-GET: Returns statistics about how the predictions from the model compare to the human annotations for the evaluation set
+- **GET**: Returns statistics about how the predictions from the model compare to the human annotations for the evaluation set
 
-`/tokamaks/{tokamak_name}/tasks/{task_type}/model/evaluate?{filters}`
+## `/tokamaks/{tokamak_name}/tasks/{task_type}/model/evaluate?{filters}`
 
-GET: Returns statistics about how the predictions from the model compare to the human annotations for the shot(s) specified by filters
+- **GET**: Returns statistics about how the predictions from the model compare to the human annotations for the shot(s) specified by filters
 
+# Usage
 You could have one database per tokamak, one collection per shot, one document per event
-
 The document might look something like this?
 
 ```json
