@@ -1,0 +1,1 @@
+This provider exposes a context which allows for the generation of a general context menu to be attached to a plot. The purpose of this context menu is to allow the user to interact with the plot such as adding tooling for example.
