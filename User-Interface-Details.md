@@ -4,4 +4,5 @@ Part of this project is the creation of a user interface (UI). The main goal of 
 
 The pages linked below detail the design philosophy for the user interface:
 - [Overall Design](https://github.com/ukaea/viz-annotation/wiki/User-Interface-Overall-Design)
+- [Frameworking](https://github.com/ukaea/viz-annotation/wiki/User-Interface-Planning)
 - [Providers](https://github.com/ukaea/viz-annotation/wiki/Providers)
