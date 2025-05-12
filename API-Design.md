@@ -14,20 +14,14 @@
 - **PUT**: Add extra samples to this project
 - **DELETE**: Remove samples from this project
 
-## `/tokamaks` - should this be 'dataloader'?
-- **GET**: Get list of available tokamaks
-
-## `/tokamaks/{tokamak_name}/tasks`
-- **GET**: Get list of implemented tasks for this tokamak
-
-## `/projects/{project_id}/data?{shot_id}`
+## `/projects/{project_id}/data/{shot_id}?{filters}`
 **GET**: Get data required for visualising this task for this shot
 
-## `/projects/{project_id}/annotations`
+## `/projects/{project_id}/annotations?{filters}`
 - **GET**: Tell me information about annotations available for all shots, ie {shot_id : which type(s) of annotation we have available - human, model, fallback)
 - **DELETE**: Delete ALL human annotations for ALL shots
 
-## `/projects/{project_id}/annotations?{shot_id}`
+## `/projects/{project_id}/annotations/{shot_id}?{filters}`
 
 - **GET**: Tell me the annotations already stored for this shot (either from human, model, or fallback strategy, in that order)
 - **PUT**: Add human annotations for this shot
