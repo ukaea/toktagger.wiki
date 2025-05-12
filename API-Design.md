@@ -30,8 +30,14 @@
 ## `/projects/{project_id}/annotations/next`
 - **GET**: Get the next shot which needs annotations, ie the one which is most uncertain from the model or fallback predictions
 
+## `/projects/{project_id}/annotator/`
+- **GET**: Get a list of all annotators available for this task
+
+## `/projects/{project_id}/annotator/{annotator_id}/sample/{shot_id}?{params}`
+- **GET**: Get suggested annotations for this sample (doesn't get put into DB)
+
 ## `/projects/{project_id}/model/`
-- **GET**: Get a list of all models available for this task (is it now 1:1 project - model?)
+- **GET**: Get a list of all models available for this task
 
 ## `/projects/{project_id}/model/{model_id}`
 - **GET**: Get statistics about this model (latest version, accuracy, link so mlflow/simvue storage, etc)
