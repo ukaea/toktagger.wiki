@@ -14,16 +14,16 @@
 - **PUT**: Add extra samples to this project
 - **DELETE**: Remove samples from this project
 
-## `/projects/{project_id}/data/{shot_id}?{params}`
-**GET**: Get data required for visualising this task for this shot
-(params could be eg frame number, or channel, etc)
+## `/projects/{project_id}/samples/{sample_id}/data?{params}`
+**GET**: Get data required for visualising this task for this shot (params could be eg frame number, or channel, etc)
+**PUT**: Add data for this sample
+**DELETE**: Delete data for this sample
 
 ## `/projects/{project_id}/annotations?{filters}`
 - **GET**: Tell me information about annotations available for all shots, ie {shot_id : which type(s) of annotation we have available - human, model, fallback)
 - **DELETE**: Delete ALL human annotations for ALL shots
 
-## `/projects/{project_id}/annotations/{shot_id}`
-
+## `/projects/{project_id}/samples/{sample_id}/annotations`
 - **GET**: Tell me the annotations already stored for this shot (either from human, model, or fallback strategy, in that order)
 - **PUT**: Add human annotations for this shot
 - **DELETE**: Delete human annotations for this shot
@@ -34,34 +34,29 @@
 ## `/projects/{project_id}/annotator/`
 - **GET**: Get a list of all annotators available for this task
 
-## `/projects/{project_id}/annotator/{annotator_id}/sample/{shot_id}?{params}`
+## `/projects/{project_id}/samples/{sample_id}/annotator/{annotator_id}?{params}`
 - **GET**: Get suggested annotations for this sample (doesn't get put into DB)
 
-## `/projects/{project_id}/model/`
+## `/projects/{project_id}/models/`
 - **GET**: Get a list of all models available for this task
 
-## `/projects/{project_id}/model/{model_id}`
+## `/projects/{project_id}/models/{model_id}`
 - **GET**: Get statistics about this model (latest version, accuracy, link so mlflow/simvue storage, etc)
 - **DELETE**: Delete this model
 
-## `/projects/{project_id}//model/{model_id}/train`
+## `/projects/{project_id}//models/{model_id}/train`
 - **GET**: Current status of training
 - **PUT**: Retrain model with new data
 - **DELETE**: Cancel training
 
-## `/projects/{project_id}/model/predictions?{filters}`
+## `/projects/{project_id}/models/{model_id}/predict?{filters}`
   (filters here might be a single shot ID, a range of shots, or a number of shots to sample at random...)
 
 - **POST**: Create predictions using specified model on shots specified by filters
 - **GET**: Retrieve predictions from specified model on shot(s) specified by filters
 - **DELETE**: Delete predictions using specified model on shots specified by filters
 
-## `/projects/{project_id}/model/evaluate`
-
-- **GET**: Returns statistics about how the predictions from the model compare to the human annotations for the evaluation set
-
-## `/projects/{project_id}/model/evaluate?{filters}`
-
+## `/projects/{project_id}/models/{model_id}/evaluate?{filters}`
 - **GET**: Returns statistics about how the predictions from the model compare to the human annotations for the shot(s) specified by filters
 
 # Usage
