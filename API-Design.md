@@ -14,6 +14,9 @@
 - **PUT**: Add extra samples to this project
 - **DELETE**: Remove samples from this project
 
+## `/projects/{project_id}/samples/next`
+- **GET**: Get the next shot which needs annotations, ie the one which is most uncertain from the model or fallback predictions
+
 ## `/projects/{project_id}/samples/{sample_id}/data?{params}`
 **GET**: Get data required for visualising this task for this shot (params could be eg frame number, or channel, etc)
 **PUT**: Add data for this sample
@@ -27,9 +30,6 @@
 - **GET**: Tell me the annotations already stored for this shot (either from human, model, or fallback strategy, in that order)
 - **PUT**: Add human annotations for this shot
 - **DELETE**: Delete human annotations for this shot
-
-## `/projects/{project_id}/annotations/next`
-- **GET**: Get the next shot which needs annotations, ie the one which is most uncertain from the model or fallback predictions
 
 ## `/projects/{project_id}/annotator/`
 - **GET**: Get a list of all annotators available for this task
